@@ -1,0 +1,30 @@
+/* @import url('https://fonts.googleapis.com/css2?family=Outfit&display=swap'); */
+
+@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=PT+Mono&display=swap");
+
+body {
+  margin: 0;
+  font-family: "Outfit", sans-serif !important;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: radial-gradient(ellipse at 20% 20%, rgba(88, 53, 205, 0.3), transparent 50%),
+              radial-gradient(ellipse at 80% 80%, rgba(163, 69, 255, 0.2), transparent 50%),
+              linear-gradient(135deg, #0e0a1a 0%, #130d27 50%, #0b0618 100%);
+  background-attachment: fixed;
+  min-height: 100vh;
+}
+
+/* 
+body {
+  margin: 0;
+  font-family: "PT Mono", monospace !important;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  background: radial-gradient(circle at 20% 20%, rgba(88, 53, 205, 0.25), transparent 40%),
+              radial-gradient(circle at 80% 80%, rgba(163, 69, 255, 0.20), transparent 50%),
+              linear-gradient(135deg, #0e0a1a 0%, #1a1033 50%, #0b0618 100%);
+
+  background-attachment: fixed;
+  color: #ffffff;
+} */
