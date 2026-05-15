@@ -1324,6 +1324,7 @@ button:focus {
   background: linear-gradient(90deg, #c770f0, #fff, #c770f0);
   background-size: 200% auto;
   -webkit-background-clip: text;
+  background-clip: text;
   -webkit-text-fill-color: transparent;
   animation: shine 3s linear infinite;
 }
