@@ -639,14 +639,22 @@ button:focus {
   /* background: #68187a; */
   transition: 0.5s;
   transform: scale(0.9);
-  z-index: 2;
+  z-index: -1;
 }
 
 .home-social-icons:hover::before {
   transform: scale(1.1);
   box-shadow: 0 0 15px #801f95;
-  
+}
 
+.floating-blob {
+  will-change: transform;
+}
+
+@media (max-width: 767px) {
+  .floating-blob {
+    display: none !important;
+  }
 }
 
 .home-social-icons:hover {

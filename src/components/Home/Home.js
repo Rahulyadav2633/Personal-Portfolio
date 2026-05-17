@@ -65,6 +65,7 @@ function Home() {
           repeat: Infinity,
           ease: "easeInOut"
         }}
+        className="floating-blob"
         style={{
           position: "absolute",
           width: "400px",
@@ -88,6 +89,7 @@ function Home() {
           repeat: Infinity,
           ease: "easeInOut"
         }}
+        className="floating-blob"
         style={{
           position: "absolute",
           width: "450px",
@@ -144,26 +146,6 @@ function Home() {
                   className="cta-buttons"
                   style={{ paddingLeft: "45px", marginTop: "15px" }}
                 >
-                  <motion.a
-                    href="/project"
-                    whileHover={{ scale: 1.05, boxShadow: "0 0 20px rgba(199, 112, 240, 0.6)" }}
-                    whileTap={{ scale: 0.95 }}
-                    className="btn btn-primary main-cta-btn"
-                    style={{
-                      padding: "12px 28px",
-                      fontSize: "1.1rem",
-                      borderRadius: "30px",
-                      border: "none",
-                      fontWeight: "600",
-                      background: "linear-gradient(135deg, #c770f0, #8a49a8)",
-                      boxShadow: "0 4px 15px rgba(199, 112, 240, 0.3)",
-                      marginRight: "15px",
-                      color: "#fff",
-                      textDecoration: "none"
-                    }}
-                  >
-                    View Projects
-                  </motion.a>
                   <motion.a
                     href="#about"
                     whileHover={{ scale: 1.05, backgroundColor: "rgba(199, 112, 240, 0.15)", borderColor: "#c770f0" }}
@@ -263,10 +245,10 @@ function Home() {
             <motion.div
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.5 }}
+              viewport={{ once: true, amount: 0.1 }}
               transition={{ duration: 0.8 }}
             >
-              <h1>Find Me On Instagram</h1>
+              <h1>Find Me On</h1>
               <p>
                 Feel free to <span className="purple">connect </span>with me
               </p>
@@ -276,7 +258,7 @@ function Home() {
               variants={socialContainerVariants}
               initial="hidden"
               whileInView="visible"
-              viewport={{ once: true, amount: 0.5 }}
+              viewport={{ once: true, amount: 0.1 }}
               className="home-about-social-links"
             >
               <motion.li variants={socialItemVariants} className="social-icons">
