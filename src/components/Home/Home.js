@@ -139,20 +139,20 @@ function Home() {
                 </motion.div>
 
                 {/* Staggered Glassmorphic CTA Buttons Row */}
-                <motion.div 
-                  variants={itemVariants} 
+                <motion.div
+                  variants={itemVariants}
                   className="cta-buttons"
                   style={{ paddingLeft: "45px", marginTop: "15px" }}
                 >
-                  <motion.a 
+                  <motion.a
                     href="/project"
                     whileHover={{ scale: 1.05, boxShadow: "0 0 20px rgba(199, 112, 240, 0.6)" }}
                     whileTap={{ scale: 0.95 }}
                     className="btn btn-primary main-cta-btn"
-                    style={{ 
-                      padding: "12px 28px", 
-                      fontSize: "1.1rem", 
-                      borderRadius: "30px", 
+                    style={{
+                      padding: "12px 28px",
+                      fontSize: "1.1rem",
+                      borderRadius: "30px",
                       border: "none",
                       fontWeight: "600",
                       background: "linear-gradient(135deg, #c770f0, #8a49a8)",
@@ -164,15 +164,15 @@ function Home() {
                   >
                     View Projects
                   </motion.a>
-                  <motion.a 
+                  <motion.a
                     href="#about"
                     whileHover={{ scale: 1.05, backgroundColor: "rgba(199, 112, 240, 0.15)", borderColor: "#c770f0" }}
                     whileTap={{ scale: 0.95 }}
                     className="btn btn-outline-light secondary-cta-btn"
-                    style={{ 
-                      padding: "12px 28px", 
-                      fontSize: "1.1rem", 
-                      borderRadius: "30px", 
+                    style={{
+                      padding: "12px 28px",
+                      fontSize: "1.1rem",
+                      borderRadius: "30px",
                       fontWeight: "600",
                       border: "1px solid rgba(199, 112, 240, 0.4)",
                       background: "rgba(255, 255, 255, 0.03)",
@@ -191,8 +191,8 @@ function Home() {
               <motion.div
                 initial={{ opacity: 0, scale: 0.8 }}
                 animate={{ opacity: 1, scale: 1 }}
-                transition={{ 
-                  duration: 0.8, 
+                transition={{
+                  duration: 0.8,
                   delay: 0.5,
                   scale: { type: "spring", damping: 10, stiffness: 100 }
                 }}
@@ -208,7 +208,7 @@ function Home() {
                 >
                   <div className="floating-image" style={{ transform: "translateZ(30px)" }}>
                     {/* Glow ring */}
-                    <div 
+                    <div
                       className="blob-shape"
                       style={{
                         position: "absolute",
@@ -217,7 +217,7 @@ function Home() {
                         zIndex: 0,
                         opacity: 0.8,
                         filter: "blur(6px)"
-                      }} 
+                      }}
                     />
                     {/* Morphing blob image container */}
                     <div
@@ -238,9 +238,9 @@ function Home() {
                         transition={{ duration: 0.3 }}
                         src={homeLogo}
                         alt="home pic"
-                        style={{ 
-                          width: "100%", 
-                          height: "100%", 
+                        style={{
+                          width: "100%",
+                          height: "100%",
                           objectFit: "cover",
                           objectPosition: "center top",
                           display: "block"
@@ -254,7 +254,7 @@ function Home() {
           </Row>
         </Container>
       </Container>
-      
+
       <Home2 />
 
       <Container>
@@ -266,13 +266,13 @@ function Home() {
               viewport={{ once: true, amount: 0.5 }}
               transition={{ duration: 0.8 }}
             >
-              <h1>Find Me On</h1>
+              <h1>Find Me On Instagram</h1>
               <p>
                 Feel free to <span className="purple">connect </span>with me
               </p>
             </motion.div>
-            
-            <motion.ul 
+
+            <motion.ul
               variants={socialContainerVariants}
               initial="hidden"
               whileInView="visible"
