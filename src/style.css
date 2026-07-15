@@ -1,30 +1,41 @@
 :root {
   --primary-color: #c770f0;
+  --primary-glow: rgba(199, 112, 240, 0.5);
+  --accent-color: #ff6fe8;
+  --accent-pink: #ff2d78;
   --secondary-color: #8a49a8;
-  --bg-color: #0c0513;
-  --card-bg: rgba(27, 26, 46, 0.45);
-  --glass-border: rgba(255, 255, 255, 0.12);
+  --bg-color: #080614;
+  --card-bg: rgba(18, 12, 35, 0.7);
+  --card-bg-hover: rgba(30, 18, 55, 0.85);
+  --glass-border: rgba(199, 112, 240, 0.15);
+  --glass-border-hover: rgba(199, 112, 240, 0.5);
   --text-primary: #ffffff;
-  --text-secondary: rgba(255, 255, 255, 0.7);
+  --text-secondary: rgba(255, 255, 255, 0.65);
   --gradient-main: linear-gradient(
-    to bottom left,
-    rgba(199, 112, 240, 0.25),
-    rgba(138, 73, 168, 0.1)
+    135deg,
+    rgba(199, 112, 240, 0.2) 0%,
+    rgba(138, 73, 168, 0.1) 100%
   );
   --section-background-color: linear-gradient(
-    to bottom left,
-    rgba(17, 16, 16, 0.6),
-    rgba(12, 8, 24, 0.95)
+    to bottom,
+    rgba(8, 6, 20, 0.9),
+    rgba(12, 5, 30, 0.98)
   );
   --image-gradient: linear-gradient(
     to bottom left,
-    rgba(17, 16, 16, 0.7),
-    rgba(12, 10, 22, 0.9)
+    rgba(10, 6, 20, 0.7),
+    rgba(8, 4, 20, 0.92)
   );
+  --neon-text-shadow: 0 0 10px rgba(199,112,240,0.7), 0 0 20px rgba(199,112,240,0.4), 0 0 40px rgba(199,112,240,0.2);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 100px;
 }
 
 .purple {
-  color: var(--imp-text-color) !important;
+  color: #c770f0 !important;
 }
 
 button:focus {
@@ -75,18 +86,19 @@ button:focus {
 
 /* Track */
 ::-webkit-scrollbar-track {
-  background: #2d1950;
+  background: rgba(8, 6, 20, 0.8);
 }
 
 /* Handle */
 ::-webkit-scrollbar-thumb {
-  background: rgba(178, 121, 216, 0.959);
+  background: linear-gradient(180deg, #c770f0, #8a49a8);
   border-radius: 12px;
+  border: 2px solid rgba(8, 6, 20, 0.4);
 }
 
 /* Handle on hover */
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(222, 130, 235, 0.911);
+  background: linear-gradient(180deg, #d88fff, #c770f0);
   border-radius: 12px;
 }
 
@@ -96,19 +108,19 @@ button:focus {
 
 
 .sticky {
-  background-color: rgba(27, 26, 46, 0.7) !important;
+  background-color: rgba(10, 6, 22, 0.85) !important;
   transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1) !important;
-  box-shadow: 0 10px 40px 0 rgba(0, 0, 0, 0.4) !important;
-  backdrop-filter: blur(15px) !important;
-  -webkit-backdrop-filter: blur(15px) !important;
-  border-bottom: 1px solid var(--glass-border) !important;
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.6), 0 0 20px rgba(199, 112, 240, 0.08) !important;
+  backdrop-filter: blur(20px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
+  border-bottom: 1px solid rgba(199, 112, 240, 0.2) !important;
 }
 
 .navbar {
   position: fixed !important;
   transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1) !important;
   padding: 1rem 2rem !important;
-  font-size: 1.1rem !important;
+  font-size: 1.05rem !important;
   letter-spacing: 0.5px !important;
 }
 
@@ -247,6 +259,7 @@ button:focus {
 .navbar-nav .nav-item a:hover {
   color: var(--primary-color) !important;
   transform: translateY(-2px);
+  text-shadow: 0 0 12px rgba(199, 112, 240, 0.6);
 }
 
 /* --------- */
@@ -386,25 +399,27 @@ button:focus {
 }
 
 .heading {
-  font-size: 2.5em !important;
+  font-size: 2.6em !important;
   padding-left: 50px !important;
-  font-weight: 700 !important;
-  letter-spacing: -0.5px;
+  font-weight: 800 !important;
+  letter-spacing: -1px;
+  line-height: 1.1;
 }
 
 @media (max-width: 767px) {
   .heading {
-    font-size: 1.8em !important;
+    font-size: 1.9em !important;
     padding-left: 0 !important;
     text-align: center;
   }
 }
 
 .heading-name {
-  font-size: 2.8em !important;
+  font-size: 3.2em !important;
   padding-left: 45px !important;
-  font-weight: 700 !important;
-  letter-spacing: -0.5px;
+  font-weight: 800 !important;
+  letter-spacing: -1.5px;
+  line-height: 1.0;
 }
 
 @media (max-width: 767px) {
@@ -457,13 +472,14 @@ button:focus {
 
 .main-name {
   color: var(--primary-color);
-  background: linear-gradient(135deg, #c770f0 0%, #9b59b6 50%, #c770f0 100%);
-  background-size: 200% auto;
+  background: linear-gradient(90deg, #e040fb, #c770f0, #7e57c2, #e040fb);
+  background-size: 300% auto;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
-  animation: shine 3s linear infinite;
-  font-weight: 800;
+  animation: shine 4s linear infinite;
+  font-weight: 900;
+  filter: drop-shadow(0 0 12px rgba(199, 112, 240, 0.5));
 }
 
 @keyframes shine {
@@ -682,18 +698,20 @@ button:focus {
 /* --------- */
 
 .footer {
-  background: rgba(12, 5, 19, 0.9);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  background: linear-gradient(to top, rgba(5, 3, 15, 0.98), rgba(10, 6, 25, 0.9));
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
   bottom: 0 !important;
-  padding-top: 25px !important;
-  padding-bottom: 20px !important;
-  border-top: 1px solid var(--glass-border);
+  padding-top: 35px !important;
+  padding-bottom: 25px !important;
+  border-top: 1px solid rgba(199, 112, 240, 0.25);
+  box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.3);
 }
 .footer-copywright {
-  text-align: left !important;
+  text-align: center !important;
   display: flex;
   align-items: center;
+  justify-content: center;
 }
 
 .footer-copywright h3 {
@@ -790,21 +808,22 @@ button:focus {
 }
 
 .project-card-view {
-  box-shadow: 0 4px 20px rgba(119, 53, 136, 0.3) !important;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4), inset 0 0 10px rgba(199, 112, 240, 0.1) !important;
   color: white !important;
-  background-color: var(--card-bg) !important;
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border: 1px solid var(--glass-border) !important;
+  background-color: rgba(20, 15, 30, 0.6) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(199, 112, 240, 0.2) !important;
   opacity: 0.95 !important;
-  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important;
+  transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important;
   height: 100% !important;
-  border-radius: 15px !important;
+  border-radius: 20px !important;
+  overflow: hidden;
 }
 .project-card-view:hover {
-  transform: translateY(-10px) scale(1.03) !important;
-  box-shadow: 0 15px 40px rgba(129, 72, 144, 0.5) !important;
-  border-color: rgba(199, 112, 240, 0.4) !important;
+  transform: translateY(-12px) scale(1.02) !important;
+  box-shadow: 0 15px 40px rgba(199, 112, 240, 0.4), 0 0 20px rgba(138, 73, 168, 0.6) !important;
+  border-color: rgba(199, 112, 240, 0.8) !important;
 }
 
 .blog-card {
@@ -839,9 +858,13 @@ button:focus {
 }
 
 .card-img-top {
-  padding: 20px !important;
-  opacity: 0.8 !important;
-  border-radius: 10px !important;
+  padding: 15px !important;
+  opacity: 1 !important;
+  border-radius: 25px !important;
+  transition: opacity 0.3s ease-in-out;
+}
+.project-card-view:hover .card-img-top {
+  opacity: 1 !important;
 }
 
 .blog-img {
@@ -897,21 +920,25 @@ button:focus {
   display: flex !important;
   align-self: center !important;
   justify-content: center !important;
+  align-items: center !important;
+  gap: 8px !important;
   font-size: 1rem !important;
-  margin: 15px !important;
-  padding: 10px 20px !important;
-  opacity: 0.93 !important;
-  outline: 1.7px solid rgba(200, 137, 230, 0.637) !important;
+  margin: 10px !important;
+  padding: 12px 22px !important;
+  opacity: 1 !important;
+  border: 1px solid rgba(199, 112, 240, 0.3) !important;
   vertical-align: middle !important;
   text-align: center !important;
-  border-radius: 24px !important;
-  box-shadow: 4px 5px 4px 3px rgba(89, 4, 168, 0.137) !important;
+  border-radius: 16px !important;
+  background: rgba(199, 112, 240, 0.05) !important;
+  backdrop-filter: blur(8px) !important;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.05) !important;
   overflow: hidden !important;
-  transition: all 0.4s ease 0s !important;
+  transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
   width: fit-content !important;
   cursor: pointer !important;
-  transition: outline-color 0.3s, outline-width 0.3s, transform 0.3s;
   color: white;
+  position: relative;
 }
 
 .tech-icons-text {
@@ -928,9 +955,11 @@ button:focus {
 }
 
 .tech-icons:hover {
-  transform: scale(1.05) !important;
-  overflow: hidden !important;
-  outline: 2.2px solid rgba(197, 115, 230, 0.883) !important;
+  transform: translateY(-6px) scale(1.06) !important;
+  border-color: rgba(199, 112, 240, 0.8) !important;
+  background: rgba(199, 112, 240, 0.15) !important;
+  box-shadow: 0 12px 30px rgba(199, 112, 240, 0.35), 0 0 15px rgba(199, 112, 240, 0.2) !important;
+  color: #c770f0 !important;
 }
 .tech-icon-images {
   height: 1.6rem;
@@ -938,9 +967,23 @@ button:focus {
 }
 
 .quote-card-view {
-  border: none !important;
+  border: 1px solid rgba(199, 112, 240, 0.15) !important;
   color: white !important;
-  background-color: transparent !important;
+  background: linear-gradient(135deg, rgba(199, 112, 240, 0.05), rgba(138, 73, 168, 0.02)) !important;
+  backdrop-filter: blur(10px) !important;
+  border-radius: 20px !important;
+  padding: 10px !important;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3) !important;
+  position: relative;
+  overflow: hidden;
+}
+.quote-card-view::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #c770f0, #ff6fe8, transparent);
+  opacity: 0.7;
 }
 
 .about-activity {
@@ -1344,3 +1387,244 @@ button:focus {
     background-position: 200% center;
   }
 }
+
+/* ===================================================
+   ✨ PREMIUM UNIQUE UPGRADES — Added Design Layer
+   =================================================== */
+
+/* ── Animated Section Separator Divider ── */
+.section-divider {
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, rgba(199,112,240,0.6) 30%, rgba(255,111,232,0.8) 50%, rgba(199,112,240,0.6) 70%, transparent 100%);
+  background-size: 200% 100%;
+  animation: dividerShimmer 3s linear infinite;
+  margin: 0;
+  border: none;
+  position: relative;
+}
+
+.section-divider::after {
+  content: '';
+  display: block;
+  height: 8px;
+  background: linear-gradient(180deg, rgba(199,112,240,0.15), transparent);
+}
+
+@keyframes dividerShimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ── Cursor Glow Trail ── */
+.cursor-glow {
+  pointer-events: none;
+  position: fixed;
+  width: 350px;
+  height: 350px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(199,112,240,0.1) 0%, rgba(138,73,168,0.05) 40%, transparent 70%);
+  transform: translate(-50%, -50%);
+  z-index: 9997;
+  mix-blend-mode: screen;
+  transition: left 0.1s linear, top 0.1s linear;
+}
+
+/* ── Neon Heading Accent ── */
+.project-heading {
+  color: white !important;
+  font-size: 2.5em !important;
+  font-weight: 800 !important;
+  padding-top: 10px !important;
+  letter-spacing: -1px;
+  text-align: center;
+  position: relative;
+  padding-bottom: 20px !important;
+}
+
+.project-heading::after {
+  content: '';
+  display: block;
+  width: 60px;
+  height: 3px;
+  background: linear-gradient(90deg, #c770f0, #ff6fe8);
+  border-radius: 10px;
+  margin: 12px auto 0;
+  box-shadow: 0 0 10px rgba(199,112,240,0.6);
+  animation: headingBarPulse 2s ease-in-out infinite;
+}
+
+@keyframes headingBarPulse {
+  0%, 100% { width: 60px; opacity: 1; }
+  50% { width: 100px; opacity: 0.8; }
+}
+
+.project-heading .purple {
+  background: linear-gradient(135deg, #e040fb, #c770f0, #9b59b6);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: drop-shadow(0 0 8px rgba(199,112,240,0.5));
+}
+
+/* ── About Section Image Glow ── */
+.about-img img {
+  filter: drop-shadow(0 0 20px rgba(199,112,240,0.4)) !important;
+  transition: filter 0.4s ease !important;
+}
+.about-img img:hover {
+  filter: drop-shadow(0 0 35px rgba(199,112,240,0.8)) drop-shadow(0 0 60px rgba(255,111,232,0.3)) !important;
+}
+
+/* ── Resume Timeline Glow Upgrade ── */
+.resume .resume-item {
+  border-left: 2px solid rgba(199,112,240,0.5) !important;
+  position: relative;
+}
+
+.resume .resume-item::before {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  left: -8px;
+  top: 2px;
+  background: linear-gradient(135deg, #c770f0, #8a49a8) !important;
+  border: 2px solid rgba(199,112,240,0.3) !important;
+  box-shadow: 0 0 10px rgba(199,112,240,0.6);
+}
+
+.resume .resume-item:hover {
+  border-left-color: #c770f0 !important;
+}
+
+/* ── Social Icons Premium ── */
+.home-social-icons {
+  position: relative !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 50px !important;
+  height: 50px !important;
+  text-align: center !important;
+  font-size: 1.4em !important;
+  background: rgba(199, 112, 240, 0.06) !important;
+  border: 1px solid rgba(199, 112, 240, 0.3) !important;
+  border-radius: 50% !important;
+  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+  z-index: 10 !important;
+  backdrop-filter: blur(8px) !important;
+}
+
+.home-social-icons:hover {
+  color: #fff !important;
+  background: linear-gradient(135deg, #c770f0, #8a49a8) !important;
+  border-color: transparent !important;
+  box-shadow: 0 0 25px rgba(199, 112, 240, 0.7), 0 0 50px rgba(199, 112, 240, 0.3) !important;
+  transform: translateY(-6px) scale(1.15) !important;
+}
+
+/* ── CTA Buttons Premium ── */
+.secondary-cta-btn {
+  position: relative;
+  overflow: hidden;
+}
+.secondary-cta-btn::before {
+  content: '';
+  position: absolute;
+  top: -50%; left: -75%;
+  width: 50%; height: 200%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.08), transparent);
+  transform: skewX(-25deg);
+  transition: left 0.5s ease;
+}
+.secondary-cta-btn:hover::before {
+  left: 125%;
+}
+
+/* ── Tech Icons Image Sizing ── */
+.tech-icons img {
+  height: 2rem !important;
+  width: 2rem !important;
+  object-fit: contain;
+  filter: brightness(0.9) saturate(1.2);
+  transition: filter 0.3s;
+}
+.tech-icons:hover img {
+  filter: brightness(1.2) saturate(1.5) drop-shadow(0 0 6px rgba(199,112,240,0.6));
+}
+
+/* ── Floating Animated Grid Background for Project Section ── */
+.project-section {
+  background: linear-gradient(to bottom, rgba(8,6,20,0.95), rgba(12,5,30,0.98)) !important;
+  position: relative;
+}
+.project-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(199,112,240,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(199,112,240,0.04) 1px, transparent 1px);
+  background-size: 50px 50px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── Project Card Number Badge ── */
+.project-card {
+  position: relative;
+}
+
+/* ── "Find Me On" heading glow ── */
+.home-about-social h1 {
+  font-size: 2.2em !important;
+  font-weight: 800 !important;
+  background: linear-gradient(90deg, #fff 30%, #c770f0, #ff6fe8, #fff 70%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shine 5s linear infinite;
+}
+
+/* ── About Section header glow ── */
+.about-section h1:not(.project-heading) {
+  font-size: 2.4em !important;
+  font-weight: 800 !important;
+}
+
+/* ── Footer Name Gradient ── */
+.footer .main-name {
+  background: linear-gradient(90deg, #fff, #c770f0, #ff6fe8, #fff);
+  background-size: 300% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shine 4s linear infinite;
+  font-size: 1.3em !important;
+}
+
+/* ── Animate on scroll fade-up helper ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Mobile responsiveness for chat widget ── */
+@media (max-width: 480px) {
+  /* AI chat window full-width on mobile */
+  div[style*="width: 350px"] {
+    width: calc(100vw - 20px) !important;
+    right: 10px !important;
+    bottom: 80px !important;
+  }
+}
+
+/* ── Pulse ring animation for the AI button ── */
+@keyframes pulsRing {
+  0%   { box-shadow: 0 0 0 0 rgba(199, 112, 240, 0.6); }
+  70%  { box-shadow: 0 0 0 12px rgba(199, 112, 240, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(199, 112, 240, 0); }
+}

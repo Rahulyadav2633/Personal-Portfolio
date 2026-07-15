@@ -4,7 +4,6 @@ import Nav from "react-bootstrap/Nav";
 import Container from "react-bootstrap/Container";
 import logo from "../Assets/image.png";
 import Button from "react-bootstrap/Button";
-import { Link } from "react-router-dom";
 import { CgGitFork } from "react-icons/cg";
 import {
   AiFillStar,
@@ -60,7 +59,7 @@ function NavBar() {
         }}
       />
       <Container>
-        <Navbar.Brand href="/" className="d-flex">
+        <Navbar.Brand href="#home" className="d-flex">
           <img src={logo} className="img-fluid logo" alt="brand" />
         </Navbar.Brand>
         <Navbar.Toggle
@@ -76,7 +75,7 @@ function NavBar() {
         <Navbar.Collapse id="responsive-navbar-nav">
           <Nav className="ms-auto" defaultActiveKey="#home">
             <Nav.Item>
-              <Nav.Link as={Link} to="/" onClick={() => updateExpanded(false)}>
+              <Nav.Link href="#home" onClick={(e) => { e.preventDefault(); document.getElementById('home')?.scrollIntoView({ behavior: 'smooth' }); updateExpanded(false); }}>
                 <motion.div whileHover={{ scale: 1.1, y: -2 }} whileTap={{ scale: 0.95 }} style={{ display: "flex", alignItems: "center" }}>
                   <AiOutlineHome style={{ marginBottom: "2px", marginRight: "5px" }} /> Home
                 </motion.div>
@@ -84,7 +83,7 @@ function NavBar() {
             </Nav.Item>
 
             <Nav.Item>
-              <Nav.Link as={Link} to="/about" onClick={() => updateExpanded(false)}>
+              <Nav.Link href="#about" onClick={(e) => { e.preventDefault(); document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' }); updateExpanded(false); }}>
                 <motion.div whileHover={{ scale: 1.1, y: -2 }} whileTap={{ scale: 0.95 }} style={{ display: "flex", alignItems: "center" }}>
                   <AiOutlineUser style={{ marginBottom: "2px", marginRight: "5px" }} /> About
                 </motion.div>
@@ -92,7 +91,7 @@ function NavBar() {
             </Nav.Item>
 
             <Nav.Item>
-              <Nav.Link as={Link} to="/project" onClick={() => updateExpanded(false)}>
+              <Nav.Link href="#project" onClick={(e) => { e.preventDefault(); document.getElementById('project')?.scrollIntoView({ behavior: 'smooth' }); updateExpanded(false); }}>
                 <motion.div whileHover={{ scale: 1.1, y: -2 }} whileTap={{ scale: 0.95 }} style={{ display: "flex", alignItems: "center" }}>
                   <AiOutlineFundProjectionScreen style={{ marginBottom: "2px", marginRight: "5px" }} /> Projects
                 </motion.div>
@@ -100,7 +99,7 @@ function NavBar() {
             </Nav.Item>
 
             <Nav.Item>
-              <Nav.Link as={Link} to="/resume" onClick={() => updateExpanded(false)}>
+              <Nav.Link href="#resume" onClick={(e) => { e.preventDefault(); document.getElementById('resume')?.scrollIntoView({ behavior: 'smooth' }); updateExpanded(false); }}>
                 <motion.div whileHover={{ scale: 1.1, y: -2 }} whileTap={{ scale: 0.95 }} style={{ display: "flex", alignItems: "center" }}>
                   <CgFileDocument style={{ marginBottom: "2px", marginRight: "5px" }} /> Resume
                 </motion.div>

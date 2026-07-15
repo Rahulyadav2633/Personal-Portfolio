@@ -2,13 +2,8 @@ import React, { useState, useEffect, Suspense, lazy } from "react";
 import Preloader from "./components/Pre";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
-import {
-  BrowserRouter as Router,
-  Route,
-  Routes,
-  Navigate
-} from "react-router-dom";
-import ScrollToTop from "./components/ScrollToTop";
+import AIAssistant from "./components/AIAssistant";
+import CursorGlow from "./components/CursorGlow";
 import "./style.css";
 import "./App.css";
 import "bootstrap/dist/css/bootstrap.min.css";
@@ -30,24 +25,35 @@ function App() {
   }, []);
 
   return (
-    <Router>
+    <>
       <Preloader load={load} />
+      <CursorGlow />
       <div className="App" id={load ? "no-scroll" : "scroll"}>
         <Navbar />
-        <ScrollToTop />
+
         <Suspense fallback={<Preloader load={true} />}>
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/project" element={<Projects />} />
-            <Route path="/about" element={<About />} />
-            <Route path="/resume" element={<Resume />} />
-            <Route path="*" element={<Navigate to="/"/>} />
-          </Routes>
+          <div id="home">
+            <Home />
+          </div>
+          <hr className="section-divider" />
+          <div id="about">
+            <About />
+          </div>
+          <hr className="section-divider" />
+          <div id="project">
+            <Projects />
+          </div>
+          <hr className="section-divider" />
+          <div id="resume">
+            <Resume />
+          </div>
         </Suspense>
+        <AIAssistant />
         <Footer />
       </div>
-    </Router>
+    </>
   );
 }
 
 export default App;
+
