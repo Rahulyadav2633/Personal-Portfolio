@@ -212,6 +212,7 @@ function NavBar() {
                 <Button
                   href="https://github.com/Rahulyadav2633"
                   target="_blank"
+                  rel="noreferrer"
                   className="fork-btn-inner"
                 >
                   <CgGitFork style={{ fontSize: "1.2em" }} />{" "}

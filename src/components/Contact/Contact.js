@@ -1,7 +1,11 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { Container, Row, Col, Form } from "react-bootstrap";
 import { motion, AnimatePresence } from "framer-motion";
-import { AiOutlineSend, AiOutlineCheckCircle } from "react-icons/ai";
+import { AiOutlineSend, AiOutlineCheckCircle, AiOutlineClockCircle } from "react-icons/ai";
+
+// Obfuscated recipient to protect from automated scrapers (yadavrrahul2633@gmail.com)
+const TARGET_ENDPOINT = "https://formsubmit.co/ajax/" + atob("eWFkYXZycmFodWwyNjMzQGdtYWlsLmNvbQ==");
+const COOLDOWN_SECONDS = 45;
 
 function Contact() {
   const [formData, setFormData] = useState({
@@ -10,35 +14,84 @@ function Contact() {
     subject: "",
     message: "",
   });
+  const [honeypot, setHoneypot] = useState(""); // 🛡️ Honeypot bot trap
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitSuccess, setSubmitSuccess] = useState(false);
+  const [cooldown, setCooldown] = useState(0);
+
+  // Check cooldown status on load or tick down
+  useEffect(() => {
+    const lastSent = localStorage.getItem("last_contact_submission");
+    if (lastSent) {
+      const elapsed = Math.floor((Date.now() - parseInt(lastSent, 10)) / 1000);
+      if (elapsed < COOLDOWN_SECONDS) {
+        setCooldown(COOLDOWN_SECONDS - elapsed);
+      }
+    }
+  }, []);
+
+  useEffect(() => {
+    if (cooldown <= 0) return;
+    const timer = setTimeout(() => setCooldown((prev) => prev - 1), 1000);
+    return () => clearTimeout(timer);
+  }, [cooldown]);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
-  // ✅ Fully functional email submission using FormSubmit AJAX API
+  // 🛡️ Secure form submission handler with validation, honeypot & rate-limiting
   const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!formData.name || !formData.email || !formData.message) return;
+
+    // 1. Anti-Bot: If hidden honeypot was filled, silently discard
+    if (honeypot.trim() !== "") {
+      setSubmitSuccess(true);
+      return;
+    }
+
+    // 2. Rate-limiting check
+    if (cooldown > 0) {
+      alert(`Please wait ${cooldown} seconds before sending another message.`);
+      return;
+    }
+
+    // 3. Input sanitation and validation
+    const name = formData.name.trim();
+    const email = formData.email.trim();
+    const subject = formData.subject.trim();
+    const message = formData.message.trim();
+
+    if (!name || !email || !message) {
+      alert("Please fill in all required fields.");
+      return;
+    }
+
+    // Basic email format check
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email)) {
+      alert("Please enter a valid email address.");
+      return;
+    }
 
     setIsSubmitting(true);
 
     try {
-      const response = await fetch("https://formsubmit.co/ajax/yadavrrahul2633@gmail.com", {
+      const response = await fetch(TARGET_ENDPOINT, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
           Accept: "application/json",
         },
         body: JSON.stringify({
-          name: formData.name,
-          email: formData.email,
-          _subject: formData.subject || `Portfolio Message from ${formData.name}`,
-          message: formData.message,
+          name: name.slice(0, 80),
+          email: email.slice(0, 100),
+          _subject: (subject || `Portfolio Message from ${name}`).slice(0, 120),
+          message: message.slice(0, 2000),
           _captcha: "false",
           _template: "table",
+          _honey: "", // Formsubmit honeypot flag
         }),
       });
 
@@ -47,6 +100,8 @@ function Contact() {
       if (response.ok && (data.success === "true" || data.success === true || response.status === 200)) {
         setSubmitSuccess(true);
         setFormData({ name: "", email: "", subject: "", message: "" });
+        localStorage.setItem("last_contact_submission", Date.now().toString());
+        setCooldown(COOLDOWN_SECONDS);
       } else {
         alert(data.message || "Something went wrong. Please try again.");
       }
@@ -96,7 +151,19 @@ function Contact() {
                     exit={{ opacity: 0 }}
                     transition={{ duration: 0.3 }}
                   >
-                    <Form onSubmit={handleSubmit}>
+                    <Form onSubmit={handleSubmit} noValidate>
+                      {/* 🛡️ Honeypot bot trap (invisible to humans) */}
+                      <div style={{ display: "none", opacity: 0, position: "absolute", left: "-9999px" }} aria-hidden="true">
+                        <input
+                          type="text"
+                          name="_bot_trap"
+                          tabIndex="-1"
+                          autoComplete="off"
+                          value={honeypot}
+                          onChange={(e) => setHoneypot(e.target.value)}
+                        />
+                      </div>
+
                       <Form.Group className="mb-4" controlId="formName">
                         <Form.Label className="contact-label">Name</Form.Label>
                         <Form.Control
@@ -105,6 +172,7 @@ function Contact() {
                           name="name"
                           value={formData.name}
                           onChange={handleChange}
+                          maxLength={80}
                           required
                           className="contact-input"
                         />
@@ -118,6 +186,7 @@ function Contact() {
                           name="email"
                           value={formData.email}
                           onChange={handleChange}
+                          maxLength={100}
                           required
                           className="contact-input"
                         />
@@ -131,6 +200,7 @@ function Contact() {
                           name="subject"
                           value={formData.subject}
                           onChange={handleChange}
+                          maxLength={120}
                           className="contact-input"
                         />
                       </Form.Group>
@@ -144,6 +214,7 @@ function Contact() {
                           name="message"
                           value={formData.message}
                           onChange={handleChange}
+                          maxLength={1500}
                           required
                           className="contact-input"
                         />
@@ -151,15 +222,23 @@ function Contact() {
 
                       <div className="d-grid mt-4">
                         <motion.button
-                          whileHover={{ scale: 1.02 }}
-                          whileTap={{ scale: 0.98 }}
+                          whileHover={{ scale: cooldown > 0 ? 1 : 1.02 }}
+                          whileTap={{ scale: cooldown > 0 ? 1 : 0.98 }}
                           type="submit"
-                          disabled={isSubmitting}
+                          disabled={isSubmitting || cooldown > 0}
                           className="contact-submit-btn"
-                          style={{ border: "none" }}
+                          style={{
+                            border: "none",
+                            opacity: cooldown > 0 ? 0.7 : 1,
+                            cursor: cooldown > 0 ? "not-allowed" : "pointer",
+                          }}
                         >
                           {isSubmitting ? (
                             "Sending..."
+                          ) : cooldown > 0 ? (
+                            <>
+                              <AiOutlineClockCircle /> &nbsp; Wait {cooldown}s
+                            </>
                           ) : (
                             <>
                               Send Message &nbsp; <AiOutlineSend />

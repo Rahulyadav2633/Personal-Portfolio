@@ -21,6 +21,7 @@ function ProjectCards(props) {
               variant="primary"
               href={props.ghLink}
               target="_blank"
+              rel="noreferrer"
             >
               <BsGithub /> &nbsp;
               {props.isBlog ? "Blog" : "GitHub"}
@@ -33,6 +34,7 @@ function ProjectCards(props) {
               variant="primary"
               href={props.demoLink}
               target="_blank"
+              rel="noreferrer"
             >
               <CgWebsite /> &nbsp;{"Demo"}
             </Button>
