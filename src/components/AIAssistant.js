@@ -49,7 +49,8 @@ const AIAssistant = () => {
     }, 1200);
   };
 
-  const handleKeyPress = (e) => {
+  // ✅ FIX #5: Replaced deprecated onKeyPress with onKeyDown
+  const handleKeyDown = (e) => {
     if (e.key === "Enter") {
       handleSend();
     }
@@ -129,7 +130,7 @@ const AIAssistant = () => {
                 placeholder="Ask something..."
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
-                onKeyPress={handleKeyPress}
+                onKeyDown={handleKeyDown}
                 style={styles.input}
               />
               <button onClick={handleSend} style={styles.sendButton} aria-label="Send message">

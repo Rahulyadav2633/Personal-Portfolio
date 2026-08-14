@@ -1,32 +1,89 @@
-:root {
+/* ────────── DARK MODE (default) ────────── */
+:root,
+[data-theme="dark"] {
   --primary-color: #c770f0;
   --primary-glow: rgba(199, 112, 240, 0.5);
   --accent-color: #ff6fe8;
   --accent-pink: #ff2d78;
   --secondary-color: #8a49a8;
   --bg-color: #080614;
+  --bg-secondary: #0c0820;
   --card-bg: rgba(18, 12, 35, 0.7);
   --card-bg-hover: rgba(30, 18, 55, 0.85);
   --glass-border: rgba(199, 112, 240, 0.15);
   --glass-border-hover: rgba(199, 112, 240, 0.5);
   --text-primary: #ffffff;
   --text-secondary: rgba(255, 255, 255, 0.65);
-  --gradient-main: linear-gradient(
-    135deg,
-    rgba(199, 112, 240, 0.2) 0%,
-    rgba(138, 73, 168, 0.1) 100%
-  );
-  --section-background-color: linear-gradient(
-    to bottom,
-    rgba(8, 6, 20, 0.9),
-    rgba(12, 5, 30, 0.98)
-  );
-  --image-gradient: linear-gradient(
-    to bottom left,
-    rgba(10, 6, 20, 0.7),
-    rgba(8, 4, 20, 0.92)
-  );
+  --navbar-bg: rgba(10, 6, 22, 0.85);
+  --footer-bg: linear-gradient(to top, rgba(5, 3, 15, 0.98), rgba(10, 6, 25, 0.9));
+  --section-bg: linear-gradient(to bottom, rgba(8, 6, 20, 0.9), rgba(12, 5, 30, 0.98));
+  --gradient-main: linear-gradient(135deg, rgba(199, 112, 240, 0.2) 0%, rgba(138, 73, 168, 0.1) 100%);
+  --section-background-color: linear-gradient(to bottom, rgba(8, 6, 20, 0.9), rgba(12, 5, 30, 0.98));
+  --image-gradient: linear-gradient(to bottom left, rgba(10, 6, 20, 0.7), rgba(8, 4, 20, 0.92));
   --neon-text-shadow: 0 0 10px rgba(199,112,240,0.7), 0 0 20px rgba(199,112,240,0.4), 0 0 40px rgba(199,112,240,0.2);
+  --scrollbar-track: rgba(8, 6, 20, 0.8);
+  --card-shadow: 0 8px 30px rgba(0, 0, 0, 0.4), inset 0 0 10px rgba(199, 112, 240, 0.1);
+  --quote-card-bg: linear-gradient(135deg, rgba(199, 112, 240, 0.05), rgba(138, 73, 168, 0.02));
+  --tech-icon-bg: rgba(199, 112, 240, 0.05);
+  --resume-title-badge: #5234795d;
+}
+
+
+/* ────────── LIGHT MODE — Twilight Purple ────────── */
+/* A rich deep-violet companion to the jet-black dark mode */
+[data-theme="light"] {
+  --primary-color: #e090ff;
+  --primary-glow: rgba(224, 144, 255, 0.55);
+  --accent-color: #ff8ef8;
+  --accent-pink: #ff5ca8;
+  --secondary-color: #b87fff;
+  --bg-color: #1a0d3d;
+  --bg-secondary: #231250;
+  --card-bg: rgba(40, 22, 85, 0.82);
+  --card-bg-hover: rgba(55, 30, 110, 0.92);
+  --glass-border: rgba(224, 144, 255, 0.22);
+  --glass-border-hover: rgba(224, 144, 255, 0.6);
+  --text-primary: #f0e6ff;
+  --text-secondary: rgba(230, 210, 255, 0.72);
+  --navbar-bg: rgba(20, 10, 48, 0.92);
+  --footer-bg: linear-gradient(to top, rgba(10, 5, 28, 0.98), rgba(20, 10, 48, 0.92));
+  --section-bg: linear-gradient(to bottom, rgba(22, 12, 48, 0.95), rgba(30, 15, 65, 0.98));
+  --gradient-main: linear-gradient(135deg, rgba(224, 144, 255, 0.18) 0%, rgba(184, 127, 255, 0.08) 100%);
+  --section-background-color: linear-gradient(to bottom, rgba(22, 12, 48, 0.95), rgba(30, 15, 65, 0.98));
+  --image-gradient: linear-gradient(to bottom left, rgba(22, 12, 48, 0.65), rgba(30, 15, 65, 0.88));
+  --neon-text-shadow: 0 0 10px rgba(224,144,255,0.8), 0 0 25px rgba(224,144,255,0.45), 0 0 45px rgba(224,144,255,0.2);
+  --scrollbar-track: rgba(22, 12, 48, 0.9);
+  --card-shadow: 0 8px 30px rgba(0, 0, 0, 0.5), inset 0 0 10px rgba(224, 144, 255, 0.08);
+  --quote-card-bg: linear-gradient(135deg, rgba(224, 144, 255, 0.07), rgba(184, 127, 255, 0.03));
+  --tech-icon-bg: rgba(224, 144, 255, 0.07);
+  --resume-title-badge: rgba(224, 144, 255, 0.15);
+}
+
+
+/* ────────── SMOOTH TRANSITIONS ────────── */
+body,
+.navbar,
+.sticky,
+.footer,
+.project-card-view,
+.quote-card-view,
+.tech-icons,
+.home-about-section,
+.about-section,
+.resume-section,
+.project-section {
+  transition:
+    background-color 0.35s ease,
+    background 0.35s ease,
+    color 0.35s ease,
+    border-color 0.35s ease,
+    box-shadow 0.35s ease !important;
+}
+
+/* ────────── BASE BODY ────────── */
+body {
+  background-color: var(--bg-color) !important;
+  color: var(--text-primary) !important;
 }
 
 html {
@@ -86,7 +143,7 @@ button:focus {
 
 /* Track */
 ::-webkit-scrollbar-track {
-  background: rgba(8, 6, 20, 0.8);
+  background: var(--scrollbar-track);
 }
 
 /* Handle */
@@ -108,12 +165,12 @@ button:focus {
 
 
 .sticky {
-  background-color: rgba(10, 6, 22, 0.85) !important;
+  background-color: var(--navbar-bg) !important;
   transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1) !important;
-  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.6), 0 0 20px rgba(199, 112, 240, 0.08) !important;
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.15), 0 0 20px var(--primary-glow) !important;
   backdrop-filter: blur(20px) saturate(180%) !important;
   -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
-  border-bottom: 1px solid rgba(199, 112, 240, 0.2) !important;
+  border-bottom: 1px solid var(--glass-border) !important;
 }
 
 .navbar {
@@ -180,9 +237,9 @@ button:focus {
   .navbar {
     padding: 1rem 2rem !important;
     font-size: 1.4rem !important;
-    background-color: rgba(24, 26, 39, 0.95) !important;
+    background-color: var(--navbar-bg) !important;
     backdrop-filter: blur(10px) !important;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.05) !important;
+    border-bottom: 1px solid var(--glass-border) !important;
   }
   .navbar-nav .nav-item {
     margin-left: 0 !important;
@@ -194,7 +251,7 @@ button:focus {
   }
 }
 .navbar-brand {
-  color: rgb(250, 250, 250) !important;
+  color: var(--text-primary) !important;
 }
 
 .logo {
@@ -208,7 +265,7 @@ button:focus {
 }
 
 .navbar-nav .nav-link {
-  color: white !important;
+  color: var(--text-primary) !important;
   padding-right: 1rem !important;
   padding-left: 1rem !important;
 }
@@ -306,6 +363,7 @@ button:focus {
   background-size: cover !important;
   width: 100%;
   height: 100%;
+  z-index: -1 !important;
 }
 
 @keyframes floatImage {
@@ -488,12 +546,12 @@ button:focus {
 
 .Typewriter__wrapper {
   font-size: 2.2em !important;
-  color: green !important;
+  color: var(--primary-color) !important;
   font-weight: 600 !important;
 }
 .Typewriter__cursor {
   font-size: 2.4em !important;
-  color: #b562d6 !important;
+  color: var(--primary-color) !important;
 }
 
 @media (max-width: 767px) {
@@ -582,14 +640,34 @@ button:focus {
   position: relative;
   padding-bottom: 70px !important;
   padding-top: 70px !important;
-  background: linear-gradient(to bottom, transparent, rgba(0, 0, 0, 0.3), transparent);
+  background: var(--section-background-color);
 }
 
 .home-about-description {
-  color: white !important;
+  color: var(--text-primary) !important;
   padding-top: 100px !important;
   padding-bottom: 20px !important;
   text-align: left;
+}
+
+.responsive-title {
+  font-size: 2.6em;
+  text-align: center;
+}
+
+.myAvtar {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding-top: 40px;
+}
+
+.home-avatar {
+  max-width: 320px;
+  width: 100%;
+  border-radius: 50%;
+  border: 3px solid rgba(199, 112, 240, 0.5);
+  box-shadow: 0 0 30px rgba(199, 112, 240, 0.25);
 }
 
 @media (max-width: 767px) {
@@ -598,7 +676,23 @@ button:focus {
     text-align: center;
   }
   .responsive-title {
-    font-size: 1.8em !important;
+    font-size: 1.6em !important;
+  }
+  .myAvtar {
+    padding-top: 30px;
+    padding-bottom: 10px;
+  }
+  .home-avatar {
+    max-width: 220px;
+  }
+}
+
+@media (max-width: 480px) {
+  .responsive-title {
+    font-size: 1.3em !important;
+  }
+  .home-avatar {
+    max-width: 170px;
   }
 }
 
@@ -606,6 +700,7 @@ button:focus {
   padding-top: 50px;
   font-size: 1.2em !important;
   text-align: left;
+  line-height: 1.8;
 }
 
 @media (max-width: 767px) {
@@ -619,7 +714,7 @@ button:focus {
 .home-about-social {
   text-align: center !important;
   padding-top: 25px;
-  color: white !important;
+  color: var(--text-primary) !important;
 }
 
 .home-about-social-links {
@@ -639,8 +734,8 @@ button:focus {
   text-align: center !important;
   font-size: 1.3em !important;
   line-height: 2em !important;
-  background: rgba(255, 255, 255, 0.05) !important;
-  border: 1px solid rgba(199, 112, 240, 0.3) !important;
+  background: var(--card-bg) !important;
+  border: 1px solid var(--glass-border) !important;
   border-radius: 50% !important;
   transition: all 0.4s ease !important;
   z-index: 10 !important;
@@ -698,14 +793,14 @@ button:focus {
 /* --------- */
 
 .footer {
-  background: linear-gradient(to top, rgba(5, 3, 15, 0.98), rgba(10, 6, 25, 0.9));
+  background: var(--footer-bg);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   bottom: 0 !important;
   padding-top: 35px !important;
   padding-bottom: 25px !important;
-  border-top: 1px solid rgba(199, 112, 240, 0.25);
-  box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.3);
+  border-top: 1px solid var(--glass-border);
+  box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.15);
 }
 .footer-copywright {
   text-align: center !important;
@@ -716,7 +811,7 @@ button:focus {
 
 .footer-copywright h3 {
   font-size: 0.95em;
-  color: rgba(255,255,255,0.7) !important;
+  color: var(--text-secondary) !important;
   margin-bottom: 0 !important;
   letter-spacing: 0.5px;
 }
@@ -744,9 +839,9 @@ button:focus {
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  background: rgba(199, 112, 240, 0.15);
-  border: 1px solid rgba(199, 112, 240, 0.3);
-  color: white !important;
+  background: var(--glass-border);
+  border: 1px solid var(--glass-border);
+  color: var(--text-primary) !important;
   font-size: 1.2rem;
   transition: all 0.3s ease;
 }
@@ -775,7 +870,7 @@ button:focus {
 
 .footer h3 {
   font-size: 1em;
-  color: white !important;
+  color: var(--text-primary) !important;
   margin-top: 0.5em !important;
   margin-bottom: 0.5em !important;
 }
@@ -808,12 +903,12 @@ button:focus {
 }
 
 .project-card-view {
-  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4), inset 0 0 10px rgba(199, 112, 240, 0.1) !important;
-  color: white !important;
-  background-color: rgba(20, 15, 30, 0.6) !important;
+  box-shadow: var(--card-shadow) !important;
+  color: var(--text-primary) !important;
+  background-color: var(--card-bg) !important;
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(199, 112, 240, 0.2) !important;
+  border: 1px solid var(--glass-border) !important;
   opacity: 0.95 !important;
   transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important;
   height: 100% !important;
@@ -889,7 +984,7 @@ button:focus {
   box-shadow: none !important;
 }
 .project-heading {
-  color: white !important;
+  color: var(--text-primary) !important;
   font-size: 2.5em !important;
   font-weight: 700 !important;
   padding-top: 10px !important;
@@ -912,8 +1007,8 @@ button:focus {
   position: relative !important;
   padding-top: 150px !important;
   padding-bottom: 30px !important;
-  /* background-image: var(--section-background-color) !important; */
-  color: white !important;
+  background-image: var(--section-background-color) !important;
+  color: var(--text-primary) !important;
 }
 
 .tech-icons {
@@ -926,18 +1021,18 @@ button:focus {
   margin: 10px !important;
   padding: 12px 22px !important;
   opacity: 1 !important;
-  border: 1px solid rgba(199, 112, 240, 0.3) !important;
+  border: 1px solid var(--glass-border) !important;
   vertical-align: middle !important;
   text-align: center !important;
   border-radius: 16px !important;
-  background: rgba(199, 112, 240, 0.05) !important;
+  background: var(--tech-icon-bg) !important;
   backdrop-filter: blur(8px) !important;
-  box-shadow: 0 4px 15px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.05) !important;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.15), inset 0 1px 0 rgba(255,255,255,0.05) !important;
   overflow: hidden !important;
   transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
   width: fit-content !important;
   cursor: pointer !important;
-  color: white;
+  color: var(--text-primary);
   position: relative;
 }
 
@@ -945,7 +1040,7 @@ button:focus {
   display: flex;
   align-items: center;
   margin-left: 10px;
-  color: white;
+  color: var(--text-primary);
 }
 
 @media (max-width: 767px) {
@@ -967,13 +1062,13 @@ button:focus {
 }
 
 .quote-card-view {
-  border: 1px solid rgba(199, 112, 240, 0.15) !important;
-  color: white !important;
-  background: linear-gradient(135deg, rgba(199, 112, 240, 0.05), rgba(138, 73, 168, 0.02)) !important;
+  border: 1px solid var(--glass-border) !important;
+  color: var(--text-primary) !important;
+  background: var(--quote-card-bg) !important;
   backdrop-filter: blur(10px) !important;
   border-radius: 20px !important;
   padding: 10px !important;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3) !important;
+  box-shadow: var(--card-shadow) !important;
   position: relative;
   overflow: hidden;
 }
@@ -1014,7 +1109,7 @@ button:focus {
   padding-top: 110px !important;
   padding-bottom: 30px !important;
   background-image: var(--section-background-color) !important;
-  color: white !important;
+  color: var(--text-primary) !important;
 }
 
 .resume {
@@ -1066,7 +1161,7 @@ button:focus {
 .resume .resume-item .resume-title {
   line-height: 18px;
   font-size: 0.9em;
-  background: #5234795d;
+  background: var(--resume-title-badge);
   padding: 8px 15px;
   display: inline-block;
   font-weight: 600;
@@ -1094,9 +1189,10 @@ button:focus {
   height: 16px;
   border-radius: 50px;
   left: -9px;
+;
   top: 0;
-  background: #fff;
-  border: 2px solid #8a49a8;
+  background: var(--bg-color);
+  border: 2px solid var(--primary-color);
 }
 
 .like-item {
@@ -1627,4 +1723,96 @@ button:focus {
   0%   { box-shadow: 0 0 0 0 rgba(199, 112, 240, 0.6); }
   70%  { box-shadow: 0 0 0 12px rgba(199, 112, 240, 0); }
   100% { box-shadow: 0 0 0 0 rgba(199, 112, 240, 0); }
-}
+}
+
+/* ────────── CONTACT SECTION ────────── */
+.contact-section {
+  position: relative !important;
+  z-index: 2 !important;
+  padding-top: 110px !important;
+  padding-bottom: 70px !important;
+  background-image: var(--section-background-color) !important;
+  color: var(--text-primary) !important;
+}
+
+.contact-card {
+  position: relative !important;
+  z-index: 3 !important;
+  padding: 40px !important;
+  background: var(--card-bg) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+  border: 1px solid var(--glass-border) !important;
+  border-radius: 20px !important;
+  box-shadow: var(--card-shadow) !important;
+  transition: all 0.4s ease;
+}
+
+.contact-card:hover {
+  border-color: var(--glass-border-hover) !important;
+  box-shadow: 0 10px 40px var(--primary-glow) !important;
+}
+
+.contact-label {
+  color: var(--text-primary) !important;
+  font-weight: 600 !important;
+  font-size: 0.95rem !important;
+  margin-bottom: 8px !important;
+}
+
+.contact-input {
+  background: rgba(255, 255, 255, 0.04) !important;
+  border: 1px solid var(--glass-border) !important;
+  border-radius: 12px !important;
+  padding: 12px 16px !important;
+  color: var(--text-primary) !important;
+  transition: all 0.3s ease !important;
+}
+
+.contact-input:focus {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border-color: var(--primary-color) !important;
+  box-shadow: 0 0 15px var(--primary-glow) !important;
+  color: var(--text-primary) !important;
+  outline: none !important;
+}
+
+/* Light theme overrides for form inputs */
+[data-theme="light"] .contact-input {
+  background: rgba(0, 0, 0, 0.03) !important;
+  color: var(--text-primary) !important;
+}
+
+[data-theme="light"] .contact-input:focus {
+  background: rgba(0, 0, 0, 0.01) !important;
+  color: var(--text-primary) !important;
+}
+
+.contact-submit-btn {
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color)) !important;
+  border: none !important;
+  color: #fff !important;
+  padding: 12px 24px !important;
+  font-weight: 600 !important;
+  font-size: 1.05rem !important;
+  border-radius: 12px !important;
+  cursor: pointer !important;
+  transition: all 0.3s ease !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+}
+
+.contact-submit-btn:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 5px 20px var(--primary-glow) !important;
+  opacity: 0.95 !important;
+}
+
+.contact-submit-btn:disabled {
+  opacity: 0.6 !important;
+  cursor: not-allowed !important;
+  transform: none !important;
+}
+

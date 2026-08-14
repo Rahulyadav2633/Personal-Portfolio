@@ -14,15 +14,20 @@ function Footer() {
         viewport={{ once: true }}
       >
         <Row className="align-items-center justify-content-center">
-          <Col md="12" className="footer-copywright text-center" style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
-            <motion.h3 
+          <Col
+            md="12"
+            className="footer-copywright text-center"
+            style={{ display: "flex", flexDirection: "column", gap: "10px" }}
+          >
+            <motion.h3
               whileHover={{ scale: 1.05 }}
-              className="main-name" 
+              className="main-name"
               style={{ fontSize: "1.6em", margin: "0 auto", cursor: "pointer" }}
             >
               Developed with ❤️ by Rahul Yadav
             </motion.h3>
-            <h3 style={{ color: "rgba(255, 255, 255, 0.7)", fontSize: "1.1em", margin: "0 auto" }}>
+            {/* ✅ FIX #6: Replaced hardcoded rgba(255,255,255,0.7) with CSS variable */}
+            <h3 style={{ color: "var(--text-secondary)", fontSize: "1.1em", margin: "0 auto" }}>
               Copyright © {year} RY
             </h3>
           </Col>

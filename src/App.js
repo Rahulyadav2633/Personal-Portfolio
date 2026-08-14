@@ -4,6 +4,7 @@ import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import AIAssistant from "./components/AIAssistant";
 import CursorGlow from "./components/CursorGlow";
+import { ThemeProvider } from "./context/ThemeContext";
 import "./style.css";
 import "./App.css";
 import "bootstrap/dist/css/bootstrap.min.css";
@@ -12,6 +13,7 @@ const Home = lazy(() => import("./components/Home/Home"));
 const About = lazy(() => import("./components/About/About"));
 const Projects = lazy(() => import("./components/Projects/Projects"));
 const Resume = lazy(() => import("./components/Resume/ResumeNew"));
+const Contact = lazy(() => import("./components/Contact/Contact"));
 
 function App() {
   const [load, upadateLoad] = useState(true);
@@ -25,7 +27,7 @@ function App() {
   }, []);
 
   return (
-    <>
+    <ThemeProvider>
       <Preloader load={load} />
       <CursorGlow />
       <div className="App" id={load ? "no-scroll" : "scroll"}>
@@ -47,11 +49,15 @@ function App() {
           <div id="resume">
             <Resume />
           </div>
+          <hr className="section-divider" />
+          <div id="contact">
+            <Contact />
+          </div>
         </Suspense>
         <AIAssistant />
         <Footer />
       </div>
-    </>
+    </ThemeProvider>
   );
 }
 
